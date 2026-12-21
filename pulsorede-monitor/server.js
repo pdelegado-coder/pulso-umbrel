@@ -27,13 +27,17 @@ function update(s,ms,date){
 }
 let active=false,timer=null;
 function toggle(){
+ if(require.main===module){
+ try{if(active)fs.rmSync(root+'/collecting',{force:true});else fs.writeFileSync(root+'/collecting','on')}
+ catch{error='Falha de escrita na pasta de dados';return false}
+ }
  active=!active;prev=null;points=[];error='';
  if(active){tick();timer=setInterval(tick,1000)}
  else{clearInterval(timer);timer=null;save()}
  return active
 }
 function tick(){
- try{update(sample(read('/host-route'),read('/host-dev')),performance.now(),new Date().toISOString().slice(0,10));error=''}
+ try{if(Date.now()-fs.statSync(root+'/dev').mtimeMs>4000)throw Error('offline');update(sample(read(root+'/route'),read(root+'/dev')),performance.now(),new Date().toISOString().slice(0,10));error=''}
  catch(e){error='Não foi possível ler a interface IPv4 do servidor.';prev=null;points=[]}
 }
 function save(){
@@ -100,8 +104,10 @@ function serve(req,res){
 }
 module.exports={sample,update,serve,save,totals,points:()=>points,page};
 if(require.main===module){
- setInterval(save,15000);
- process.on('SIGTERM',()=>{save();process.exit()});
+ fs.rmSync(root+'/collecting',{force:true}); setInterval(save,15000);
+ process.on('SIGTERM',()=>{fs.rmSync(root+'/collecting',{force:true});save();process.exit()});
  http.createServer(serve).listen(3000,'0.0.0.0')
 }
+
+
 

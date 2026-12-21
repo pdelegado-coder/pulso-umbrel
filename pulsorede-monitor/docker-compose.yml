@@ -4,6 +4,27 @@ services:
     environment:
       APP_HOST: pulsorede-monitor_server_1
       APP_PORT: 3000
+  counters:
+    image: node:24-alpine
+    network_mode: host
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges=true"]
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cd /data
+        while true; do
+          if test -f collecting; then
+            cat /proc/net/route > route.tmp && mv route.tmp route
+            cat /proc/net/dev > dev.tmp && mv dev.tmp dev
+          fi
+          sleep 1
+        done
   server:
     image: node:24-alpine
     user: "1000:1000"
@@ -11,10 +32,10 @@ services:
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ["no-new-privileges=true"]
     volumes:
-      - /proc/1/net/dev:/host-dev:ro
-      - /proc/1/net/route:/host-route:ro
+
+
       - ${APP_DATA_DIR}/data:/data
     tmpfs:
       - /tmp:uid=1000,gid=1000,mode=0700
@@ -51,13 +72,17 @@ services:
         }
         let active=false,timer=null;
         function toggle(){
+         if(require.main===module){
+         try{if(active)fs.rmSync(root+'/collecting',{force:true});else fs.writeFileSync(root+'/collecting','on')}
+         catch{error='Falha de escrita na pasta de dados';return false}
+         }
          active=!active;prev=null;points=[];error='';
          if(active){tick();timer=setInterval(tick,1000)}
          else{clearInterval(timer);timer=null;save()}
          return active
         }
         function tick(){
-         try{update(sample(read('/host-route'),read('/host-dev')),performance.now(),new Date().toISOString().slice(0,10));error=''}
+         try{if(Date.now()-fs.statSync(root+'/dev').mtimeMs>4000)throw Error('offline');update(sample(read(root+'/route'),read(root+'/dev')),performance.now(),new Date().toISOString().slice(0,10));error=''}
          catch(e){error='Não foi possível ler a interface IPv4 do servidor.';prev=null;points=[]}
         }
         function save(){
@@ -124,8 +149,8 @@ services:
         }
         module.exports={sample,update,serve,save,totals,points:()=>points,page};
         if(require.main===module){
-         setInterval(save,15000);
-         process.on('SIGTERM',()=>{save();process.exit()});
+         fs.rmSync(root+'/collecting',{force:true}); setInterval(save,15000);
+         process.on('SIGTERM',()=>{fs.rmSync(root+'/collecting',{force:true});save();process.exit()});
          http.createServer(serve).listen(3000,'0.0.0.0')
         }
         PULSO_JS

@@ -4,7 +4,7 @@ name: Pulso
 icon: https://raw.githubusercontent.com/pdelegado-coder/pulso-umbrel/main/pulsorede-monitor/icon.svg
 tagline: Tráfego de rede do servidor em tempo real
 category: networking
-version: "0.1.1"
+version: "0.1.2"
 port: 17362
 description: >-
   Acompanhe o download e o upload da interface de rede principal do Umbrel.
@@ -16,10 +16,11 @@ submitter: Pulso Rede
 repo: https://github.com/pdelegado-coder/pulso-umbrel
 support: https://github.com/pdelegado-coder/pulso-umbrel/issues
 gallery: []
-releaseNotes: Usa uma porta fora da faixa reservada para máquinas virtuais.
+releaseNotes: Coletor separado sem portas abertas para ler contadores do host.
 dependencies: []
 path: ""
 defaultUsername: ""
 defaultPassword: ""
+
 
 
