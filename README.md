@@ -1,4 +1,4 @@
-# Pulso 0.1.2 • pacote de teste para umbrelOS
+# Pulso 0.1.3 • pacote de teste para umbrelOS
 
 A coleta começa desligada. Uma nova abertura pelo ícone inicia a coleta a cada segundo. Outra abertura pelo ícone interrompe a coleta para todos. Fechar a aba não desliga a coleta. Reiniciar o serviço a deixa desligada. O serviço web fica disponível em espera. Abra o ícone Pulso no painel do Umbrel. O navegador exibe o gráfico. A coleta, o cálculo e o armazenamento acontecem no servidor. Não há programa de desktop, chave SSH, dependência de Windows ou serviço externo de telemetria.
 
@@ -10,11 +10,12 @@ A coleta começa desligada. Uma nova abertura pelo ícone inicia a coleta a cada
 
 ## Escopo e limites
 
-O proxy do Umbrel é o único ponto de entrada previsto. Não há porta Docker publicada, acesso ao socket Docker ou modo privilegiado. O acesso direto pela URL do proxy ainda pode ser possível com sessão válida. A interface só solicita a alternância quando recebe uma nova navegação com referência à raiz do painel no mesmo host e em outra origem. É um filtro de interface, sem garantia de exclusividade. Se o Umbrel omitir a referência, usar outra origem de autenticação ou apenas focar a aba existente, a alternância poderá não funcionar. Validar no dispositivo.
+O proxy do Umbrel é o único ponto de entrada previsto. Não há porta Docker publicada, acesso ao socket Docker ou modo privilegiado. O acesso direto pela URL do proxy ainda pode ser possível com sessão válida. O ícone abre /acionar e a interface troca o endereço por / para evitar que a atualização da aba alterne a coleta. O endereço /acionar também pode ser aberto manualmente por um usuário autenticado.
 
 O contêiner usa a imagem node:24-alpine. É necessário acesso para baixar a imagem. O coletor compartilha a rede do host, sem escutar portas. Ele copia /proc/net/route e /proc/net/dev para a pasta local de dados enquanto a coleta está ligada. A interface web usa rede isolada. A pasta data deve aceitar escrita pelo UID 1000. O código de server.js também está incorporado no Compose. Mantenha as cópias sincronizadas.
 
 Usa a rota IPv4 padrão de menor métrica. Os contadores incluem rede local e internet, sem distinguir aplicativos. Os períodos são UTC. Os totais iniciam em zero e são salvos a cada 15 segundos. Não importa histórico do Windows. Os dados ficam em data/consumo.json. Sem cota. Testado com amostras sintéticas em Node.js. Instalação real em umbrelOS ainda não validada.
+
 
 
 

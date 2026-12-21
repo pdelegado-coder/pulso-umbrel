@@ -79,9 +79,9 @@ onresize=render;
 async function refresh(){try{const r=await fetch('/dados',{cache:'no-store',signal:AbortSignal.timeout(4000)});data=await r.json();render()}catch{data=null;el('status').textContent='Sem conexão · dados anteriores';}setTimeout(refresh,1000)}
 async function openMonitor(){
  const nav=performance.getEntriesByType('navigation')[0];
- const from=document.referrer?new URL(document.referrer):null;
- const dashboard=from && from.hostname===location.hostname && from.origin!==location.origin && from.pathname==='/';
+ const dashboard=location.pathname.replace(/\/$/,'')==='/acionar';
  if(dashboard && nav?.type==='navigate' && window.top===window.self && !document.prerendering){
+ history.replaceState(null,'','/');
  try{
  const r=await fetch('/alternar',{method:'POST',headers:{'X-Pulso':'icon'},cache:'no-store'});
  if(!r.ok)throw Error()
@@ -96,7 +96,7 @@ function serve(req,res){
  if(req.method!=='POST'||req.headers['x-pulso']!=='icon'||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')){res.writeHead(403);res.end();return}
  toggle();res.writeHead(204);res.end();return
  }
- if(req.method!=='GET'||!['/','/dados'].includes(req.url.split('?')[0])){res.writeHead(404);res.end();return}
+ if(req.method!=='GET'||!['/','/acionar','/acionar/','/dados'].includes(req.url.split('?')[0])){res.writeHead(404);res.end();return}
  roll();
  const api=req.url==='/dados';
  res.writeHead(200,{'Content-Type':(api?'application/json':'text/html')+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
@@ -108,6 +108,7 @@ if(require.main===module){
  process.on('SIGTERM',()=>{fs.rmSync(root+'/collecting',{force:true});save();process.exit()});
  http.createServer(serve).listen(3000,'0.0.0.0')
 }
+
 
 
 
