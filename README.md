@@ -1,6 +1,10 @@
-# Pulso 0.1.3 • pacote de teste para umbrelOS
+# Pulso 0.2.0 • pacote de teste para umbrelOS
 
 A coleta começa desligada. Uma nova abertura pelo ícone inicia a coleta a cada segundo. Outra abertura pelo ícone interrompe a coleta para todos. Fechar a aba não desliga a coleta. Reiniciar o serviço a deixa desligada. O serviço web fica disponível em espera. Abra o ícone Pulso no painel do Umbrel. O navegador exibe o gráfico. A coleta, o cálculo e o armazenamento acontecem no servidor. Não há programa de desktop, chave SSH, dependência de Windows ou serviço externo de telemetria.
+
+## Janela compacta
+
+O ícone inicia a coleta e pede ao navegador uma janela móvel. Se necessário, clique em Abrir janela flutuante ou permita pop-ups para o endereço do app. Clique com o botão direito no gráfico para ajustar a exibição. As preferências ficam no navegador. O navegador controla a moldura e a sobreposição. A opacidade afeta o gráfico interno. O aplicativo não modifica o dock do sistema.
 
 ## Instalação por loja comunitária
 
@@ -14,7 +18,8 @@ O proxy do Umbrel é o único ponto de entrada previsto. Não há porta Docker p
 
 O contêiner usa a imagem node:24-alpine. É necessário acesso para baixar a imagem. O coletor compartilha a rede do host, sem escutar portas. Ele copia /proc/net/route e /proc/net/dev para a pasta local de dados enquanto a coleta está ligada. A interface web usa rede isolada. A pasta data deve aceitar escrita pelo UID 1000. O código de server.js também está incorporado no Compose. Mantenha as cópias sincronizadas.
 
-Usa a rota IPv4 padrão de menor métrica. Os contadores incluem rede local e internet, sem distinguir aplicativos. Os períodos são UTC. Os totais iniciam em zero e são salvos a cada 15 segundos. Não importa histórico do Windows. Os dados ficam em data/consumo.json. Sem cota. Testado com amostras sintéticas em Node.js. Instalação real em umbrelOS ainda não validada.
+Usa a rota IPv4 padrão de menor métrica. Os contadores incluem rede local e internet, sem distinguir aplicativos. Os períodos são UTC. Os totais iniciam em zero e são salvos a cada 15 segundos. Não importa histórico do Windows. Os dados ficam em data/consumo.json. Sem cota. Testado com amostras sintéticas em Node.js. A versão 0.1.3 foi verificada em umbrelOS com tráfego real.
+
 
 
 
