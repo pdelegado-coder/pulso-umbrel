@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: pulsorede-monitor
+name: Pulso
+icon: https://raw.githubusercontent.com/pdelegado-coder/pulso-umbrel/main/pulsorede-monitor/icon.svg
+tagline: Tráfego de rede do servidor em tempo real
+category: networking
+version: "0.1.0"
+port: 48762
+description: >-
+  Acompanhe o download e o upload da interface de rede principal do Umbrel.
+  Inclui rede local e internet. Alterne entre bits e bytes, linhas e barras.
+  Totais de hoje e do mês incluem apenas os períodos de coleta.
+developer: Pulso Rede
+website: https://github.com/pdelegado-coder/pulso-umbrel
+submitter: Pulso Rede
+repo: https://github.com/pdelegado-coder/pulso-umbrel
+support: https://github.com/pdelegado-coder/pulso-umbrel/issues
+gallery: []
+releaseNotes: Primeira versão para testes.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+

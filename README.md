@@ -1,0 +1,19 @@
+# Pulso 0.1.0 • pacote de teste para umbrelOS
+
+A coleta começa desligada. Uma nova abertura pelo ícone inicia a coleta a cada segundo. Outra abertura pelo ícone interrompe a coleta para todos. Fechar a aba não desliga a coleta. Reiniciar o serviço a deixa desligada. O serviço web fica disponível em espera. Abra o ícone Pulso no painel do Umbrel. O navegador exibe o gráfico. A coleta, o cálculo e o armazenamento acontecem no servidor. Não há programa de desktop, chave SSH, dependência de Windows ou serviço externo de telemetria.
+
+## Instalação por loja comunitária
+
+1. Copie a URL da loja **https://github.com/pdelegado-coder/pulso-umbrel**.
+2. Na App Store do Umbrel, abra o menu de lojas comunitárias e adicione a URL do repositório. Instale Pulso e abra seu ícone na tela inicial. O ZIP sozinho não é um instalador clicável.
+3. Confirme que o acesso sem sessão exige entrar no Umbrel, que a interface corresponde à rota padrão e que os totais sobrevivem ao reinício do app. Valide no seu modelo de Umbrel antes de distribuir.
+
+## Escopo e limites
+
+O proxy do Umbrel é o único ponto de entrada previsto. Não há porta Docker publicada, rede host, acesso ao socket Docker ou modo privilegiado. O acesso direto pela URL do proxy ainda pode ser possível com sessão válida. A interface só solicita a alternância quando recebe uma nova navegação com referência à raiz do painel no mesmo host e em outra origem. É um filtro de interface, sem garantia de exclusividade. Se o Umbrel omitir a referência, usar outra origem de autenticação ou apenas focar a aba existente, a alternância poderá não funcionar. Validar no dispositivo.
+
+O contêiner usa a imagem node:24-alpine. É necessário acesso para baixar a imagem. O Docker precisa permitir os dois arquivos de estatísticas de rede do host montados para leitura, /proc/1/net/route e /proc/1/net/dev. A pasta data deve aceitar escrita pelo UID 1000. O código de server.js também está incorporado no Compose. Mantenha as cópias sincronizadas.
+
+Usa a rota IPv4 padrão de menor métrica. Os contadores incluem rede local e internet, sem distinguir aplicativos. Os períodos são UTC. Os totais iniciam em zero e são salvos a cada 15 segundos. Não importa histórico do Windows. Os dados ficam em data/consumo.json. Sem cota. Testado com amostras sintéticas em Node.js. Instalação real em umbrelOS ainda não validada.
+
+
